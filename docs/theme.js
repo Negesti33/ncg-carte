@@ -2,7 +2,8 @@ const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const root = document.documentElement;
 let preference;
 try {
-  preference = localStorage.getItem("ncg-theme");
+  const saved = localStorage.getItem("ncg-theme");
+  if (saved === "night" || saved === "day") preference = saved;
 } catch {}
 function renderTheme() {
   root.dataset.theme = preference || (systemTheme.matches ? "night" : "day");
