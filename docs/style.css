@@ -1,0 +1,349 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("assets/playfair-display.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("assets/space-grotesk.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("assets/bebas-neue.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  font: 18px "Space Grotesk";
+  color: #211f22;
+  --blue: #007eaa;
+  --lilac: #ba9bc9;
+  print-color-adjust: exact;
+}
+main {
+  width: min(1060px, 93vw);
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  position: relative;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 400;
+}
+h1 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: rotate(-90deg);
+  transform-origin: 0 100%;
+  font: 126px/0.97 "Bebas Neue";
+  white-space: nowrap;
+  z-index: 2;
+}
+.art {
+  position: relative;
+  height: 580px;
+  display: flex;
+  align-items: center;
+}
+.photo {
+  position: relative;
+  width: 67%;
+  margin-left: 19%;
+  aspect-ratio: 350/442;
+  overflow: hidden;
+  border-radius: 0 0 0 105px;
+}
+.photo:before {
+  content: "";
+  position: absolute;
+  inset: 19% 0 0;
+  background: var(--blue);
+  border-radius: 0 95px 0 0;
+}
+.photo img {
+  width: 100%;
+  position: absolute;
+  top: -8%;
+  clip-path: url(#crop);
+}
+
+.sign {
+  position: absolute;
+  right: 2%;
+  bottom: -1%;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #eadff0;
+}
+h2 {
+  font: 700 40px/1.19 "Playfair Display";
+  letter-spacing: -1.3px;
+}
+h2 span {
+  color: var(--blue);
+}
+address {
+  font-style: normal;
+  margin: 32px 0 36px;
+  display: grid;
+  gap: 14px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--blue);
+  text-decoration: underline;
+}
+address > * {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+svg {
+  width: 23px;
+  height: 23px;
+  stroke: var(--blue);
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+section {
+  display: flex;
+  gap: 36px;
+  border-top: 2px solid var(--lilac);
+  padding-top: 26px;
+}
+section a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 26px/1.03 "Bebas Neue";
+}
+section img {
+  width: 111px;
+  height: 111px;
+}
+section svg {
+  width: 20px;
+  vertical-align: middle;
+}
+small {
+  display: block;
+  font: 14px "Space Grotesk";
+  color: #555058;
+  margin-top: 5px;
+}
+
+@media (max-width: 980px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    width: min(90vw, 440px);
+    padding: 24px 0;
+  }
+  .art {
+    position: relative;
+    width: 320px;
+    height: 330px;
+  }
+  h1 {
+    font-size: 73px;
+    left: 7px;
+  }
+  .photo {
+    width: 70%;
+  }
+  .sign {
+    right: 1%;
+    width: 32%;
+  }
+  article {
+    width: 100%;
+    margin-top: 22px;
+  }
+  h2 {
+    font-size: clamp(22px, 6.65vw, 30px);
+    letter-spacing: -0.7px;
+    text-align: center;
+  }
+  address {
+    font-size: clamp(13px, 3.8vw, 17px);
+    margin: 23px auto;
+    gap: 12px;
+    width: fit-content;
+  }
+  address > * {
+    gap: 10px;
+  }
+  svg {
+    width: 19px;
+    height: 19px;
+  }
+  section {
+    justify-content: space-around;
+    gap: 0;
+    padding-top: 14px;
+  }
+  section a {
+    flex-direction: column;
+    text-align: center;
+    font-size: 21px;
+    gap: 4px;
+  }
+  small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 355px) {
+  .art {
+    zoom: 0.88;
+  }
+  small {
+    font-size: 10px;
+  }
+}
+h1 {
+  transform: rotate(-90deg) translateY(100%);
+  left: -9px;
+  font-size: 120px;
+}
+@media (max-width: 980px) {
+  h1 {
+    left: -4px;
+    font-size: 68px;
+  }
+}
+.sign {
+  background: var(--lilac);
+  width: 29%;
+  right: 5%;
+  bottom: 3%;
+}
+html[data-theme="night"] body {
+  background: #14151b;
+  color: #faf8fc;
+}
+html[data-theme="night"] h2 span,
+html[data-theme="night"] svg {
+  color: #69d2f3;
+  stroke: #69d2f3;
+}
+html[data-theme="night"] small {
+  color: #dedbe6;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+section a {
+  flex-direction: column;
+  text-align: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 23px;
+}
+section img {
+  width: 111px;
+  height: 111px;
+  border-radius: 6px;
+}
+small {
+  display: none;
+}
+button {
+  position: absolute;
+  top: 4%;
+  right: 5%;
+  background: none;
+  color: inherit;
+  border: 1px solid var(--lilac);
+  border-radius: 40px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 15px "Space Grotesk";
+}
+button svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 980px) {
+  section img {
+    width: min(26vw, 110px);
+    height: auto;
+  }
+  section a {
+    font-size: clamp(15px, 4.4vw, 20px);
+  }
+  section svg {
+    width: 14px;
+  }
+  button {
+    top: 12px;
+    right: 12px;
+    font-size: 12px;
+    padding: 5px 9px;
+  }
+  main {
+    margin-top: 24px;
+  }
+}
+button {
+  cursor: pointer;
+  z-index: 3;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+html[data-theme="night"] a:hover {
+  color: #69d2f3;
+}
+html[data-theme="night"] .moon,
+html:not([data-theme="night"]) .sun {
+  display: none;
+}
+button span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (min-width: 981px) {
+  body {
+    padding: 80px 0;
+  }
+  button {
+    top: 22px;
+  }
+  h2 {
+    font-size: min(3.75vw, 40px);
+  }
+}
+@media (max-width: 355px) {
+  address {
+    font-size: 12px;
+  }
+  section a {
+    font-size: 14px;
+  }
+}
